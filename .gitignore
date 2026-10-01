@@ -3,6 +3,3 @@ npm-cache/
 dist/
 .DS_Store
 *.local
-.next/
-.vercel/
-out/
