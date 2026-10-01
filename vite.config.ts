@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  // Set base to '/' for root deployment on World4you.
-  // Change to '/subfolder/' if deploying into a subdirectory.
+  // GitHub Pages serves the site at /website/. Keep SITE_URL in
+  // src/config.ts and the paths in index.html in step with this.
   base: '/website/',
   build: {
     outDir: 'dist',

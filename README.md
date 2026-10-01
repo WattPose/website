@@ -1,23 +1,16 @@
-# WattPose Landing Page
+# WattPose Website
 
-React + Vite + Tailwind + Framer Motion landing page, deployable as a static site on World4you or any web host.
+Landing page for the WattPose app: React + Vite + Tailwind, prerendered to
+static HTML and deployed to GitHub Pages at
+<https://wattpose.github.io/website/>.
 
----
+| Page            | English            | German                |
+|-----------------|--------------------|-----------------------|
+| Home            | `/website/`        | `/website/de/`        |
+| Privacy policy  | `/website/privacy/`| `/website/de/datenschutz/` |
 
-## Adding Your Screenshots
-
-1. Copy your iPhone screenshots to `public/screenshots/`
-2. Name them `screen1.png` … `screen5.png` (or update paths in the components)
-3. Recommended size: **390 × 844 px** or **430 × 932 px** (iPhone 14 / Pro Max)
-4. The phone frame, dynamic island, and side buttons are rendered in CSS — no editing needed
-
-| File          | Used in        | Content suggestion           |
-|---------------|----------------|------------------------------|
-| `screen1.png` | Hero & Screenshots | Live session with skeleton  |
-| `screen2.png` | How It Works step 1 + Screenshots | Calibration / setup screen |
-| `screen3.png` | How It Works step 2 + Screenshots | Metrics dashboard during ride |
-| `screen4.png` | How It Works step 3 + Screenshots | Post-workout analysis        |
-| `screen5.png` | Screenshots    | Session history / stats      |
+A first visit to the English home from a German-language browser is sent to
+`/de/` once; choosing a language with the switch in the header is remembered.
 
 ---
 
@@ -25,38 +18,47 @@ React + Vite + Tailwind + Framer Motion landing page, deployable as a static sit
 
 ```bash
 npm install
-npm run dev       # http://localhost:5173
+npm run dev       # http://localhost:5173/website/
+npm run build     # type-check, build, prerender every page into dist/
+npm run preview   # serve dist/ at http://localhost:4173/website/
 ```
 
----
+`npm run build` runs the client build, an SSR build of
+`src/entry-server.tsx`, and `scripts/prerender.mjs`, which writes one
+`index.html` per page and language (with its own title, description,
+canonical URL, `hreflang` alternates, social preview and structured data)
+plus `sitemap.xml`. The browser then hydrates the prerendered markup.
 
-## Production Build
+## Where things live
+
+| What                         | File |
+|------------------------------|------|
+| All copy, DE and EN          | `src/content.ts` |
+| Privacy policy, DE and EN    | `src/privacyContent.ts` |
+| App Store link, contact, URL | `src/config.ts` |
+| `<head>` tags per page       | `src/head.ts` |
+| Brand colours, type scale    | `tailwind.config.js` |
+
+Fonts (Inter, JetBrains Mono) are bundled from `@fontsource`, so the site
+makes no requests to Google or any other third party.
+
+## Screenshots and images
+
+Everything under `public/screenshots/` and the social previews
+`public/og-de.jpg` / `public/og-en.jpg` are generated from the app itself —
+real screens rendered from the app's demo data, never edited by hand. In the
+app repository (`Watt-Pose/src`):
 
 ```bash
-npm run build     # outputs to dist/
-npm run preview   # preview the built site locally
+flutter test tool/store_screenshots/render_store_screens_test.dart
+python3 tool/store_screenshots/export_web.py ../../wattpose-web/public/screenshots
 ```
 
----
+That writes, per language: the six app screens as WebP in 400 and 800 px
+widths, four elements cut from the live view (`hud_*.webp`), page 1 of the
+bike-fit PDF report (`report.webp`) and the 1200×630 social preview.
 
-## Deploying to World4you
+## Deploying
 
-1. Run `npm run build`
-2. Open your World4you File Manager (or connect via FTP/SFTP)
-3. Navigate to `public_html/` (or your domain's root folder)
-4. Upload **the contents** of the `dist/` folder (not the folder itself)
-5. The `.htaccess` file is included in `dist/` automatically — make sure it's uploaded
-
-> ⚠️ If you deploy to a **subdirectory** (e.g. `yourdomain.com/app/`), update `base` in `vite.config.ts` to `'/app/'` before building.
-
----
-
-## Updating the App Store Link
-
-Search for `href="#"` in `src/components/Hero.tsx` and `src/components/CTA.tsx` and replace `#` with your App Store URL.
-
----
-
-## Adding an OG Image
-
-Place a `og-image.jpg` (1200 × 630 px) in `public/` for social sharing previews.
+Pushing to `main` builds and deploys to GitHub Pages
+(`.github/workflows/deploy.yml`).

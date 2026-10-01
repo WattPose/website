@@ -1,39 +1,43 @@
-import { useLang } from '../LangContext'
+import { APP_STORE_URL, BASE, CONTACT_EMAIL, pageHref, type Lang } from '../config'
+import { content } from '../content'
+import { Container } from './ui'
 
-export default function Footer() {
-  const year = new Date().getFullYear()
-  const { t } = useLang()
+export default function Footer({ lang }: { lang: Lang }) {
+  const t = content[lang].footer
+  const links: [string, string][] = [
+    [t.appStore, APP_STORE_URL],
+    [t.contact, `mailto:${CONTACT_EMAIL}`],
+    [t.bug, `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.bugSubject)}`],
+    [t.privacy, pageHref({ lang, kind: 'privacy' })],
+  ]
 
   return (
-    <footer className="border-t border-white/[0.06] bg-surface/20">
-      <div className="max-w-6xl mx-auto px-6 py-10">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-2.5">
-            <img src={`${import.meta.env.BASE_URL}app-logo.jpeg`} alt="WattPose" className="w-7 h-7 rounded-lg object-cover" />
-            <span className="font-bold text-sm tracking-tight">
-              Watt<span className="text-gradient">Pose</span>
-            </span>
+    <footer className="border-t border-line">
+      <Container className="flex flex-col gap-8 py-10 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-3">
+          <img src={`${BASE}app-logo.jpeg`} alt="" width={28} height={28} loading="lazy" className="h-7 w-7 rounded-lg" />
+          <div>
+            <p className="text-sm font-bold">WattPose</p>
+            <p className="text-sm text-ink-3">{t.tagline}</p>
           </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-6 text-sm text-white/40">
-            <a href="mailto:app@michaelfueby.com"
-               className="hover:text-white/70 transition-colors duration-200">
-              {t.footerContact}
-            </a>
-            <a href="mailto:app@michaelfueby.com?subject=WattPose%20Bug%20Report"
-               className="hover:text-white/70 transition-colors duration-200">
-              {t.footerBug}
-            </a>
-          </div>
-
-          {/* Copyright */}
-          <p className="text-white/25 text-xs text-center sm:text-right">
-            © {year} WattPose. All rights reserved.
-          </p>
         </div>
-      </div>
+
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-3">
+            {links.map(([label, href]) => (
+              <li key={label}>
+                <a href={href} className="transition-colors hover:text-ink">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <p className="text-xs text-ink-3">
+          © <span suppressHydrationWarning>{new Date().getFullYear()}</span> WattPose
+        </p>
+      </Container>
     </footer>
   )
 }

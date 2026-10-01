@@ -1,116 +1,79 @@
-import { motion } from 'framer-motion'
-import PhoneFrame from './PhoneFrame'
-import { useLang } from '../LangContext'
+import type { Lang } from '../config'
+import { content } from '../content'
+import { AppStoreButton, ArrowIcon, CheckIcon, Container, Phone } from './ui'
 
-export default function Hero() {
-  const { t, screenshotPath } = useLang()
+export default function Hero({ lang }: { lang: Lang }) {
+  const t = content[lang].hero
+  const a = content[lang].appStore
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-16">
-      {/* Ambient background orbs */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] rounded-full
-                        bg-indigo/20 blur-[120px] animate-float-slow" />
-        <div className="absolute top-[20%] right-[-15%] w-[500px] h-[500px] rounded-full
-                        bg-pink/15 blur-[120px] animate-float" />
-        <div className="absolute bottom-[-10%] left-[30%] w-[400px] h-[400px] rounded-full
-                        bg-teal/10 blur-[100px] animate-float-slow" />
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
-            backgroundSize: '60px 60px',
-          }}
-        />
-      </div>
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div aria-hidden="true" className="chart-grid pointer-events-none absolute inset-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[720px] w-[720px] rounded-full bg-indigo/25 blur-[140px]"
+      />
 
-      <div className="relative max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-        {/* Left — copy */}
-        <div>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold
-                       bg-indigo/10 border border-indigo/30 text-indigo mb-6"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-teal animate-pulse-glow" />
-            {t.heroBadge}
-          </motion.div>
+      <Container className="relative grid items-center gap-14 pb-14 pt-14 sm:pt-20 lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pb-20 lg:pt-24">
+        <div className="min-w-0">
+          <p className="eyebrow">{t.eyebrow}</p>
+          <h1 id="hero-title" className="mt-5 text-display font-extrabold">
+            {t.title}
+          </h1>
+          <p className="mt-7 max-w-prose text-lead text-ink-2">{t.lead}</p>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-5xl sm:text-6xl font-black leading-[1.05] tracking-tight mb-6"
-          >
-            {t.heroHeadline1}{' '}
-            <span className="text-gradient">{t.heroHeadlineGradient}</span>
-            {' '}{t.heroHeadline2}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-lg text-white/60 leading-relaxed mb-10 max-w-lg"
-          >
-            {t.heroSub}
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-wrap gap-4"
-          >
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <AppStoreButton label={a.cta} aria={a.aria} />
             <a
-              href="#how-it-works"
-              className="flex items-center gap-2 px-6 py-3.5 rounded-2xl font-semibold text-sm
-                         glass border border-white/10 hover:border-indigo/50 transition-all duration-200"
+              href="#how"
+              className="group inline-flex items-center gap-2 font-semibold text-ink transition-colors hover:text-indigo-soft"
             >
-              {t.heroCtaHowItWorks}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
+              {t.secondary}
+              <ArrowIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-10 flex items-center gap-6 text-sm text-white/40"
-          >
-            <span className="flex items-center gap-1.5"><span className="text-teal">✓</span> {t.heroProof1}</span>
-            <span className="flex items-center gap-1.5"><span className="text-teal">✓</span> {t.heroProof2}</span>
-            <span className="flex items-center gap-1.5"><span className="text-teal">✓</span> {t.heroProof3}</span>
-          </motion.div>
+          <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-3">
+            {t.facts.map((f) => (
+              <li key={f} className="flex items-center gap-2">
+                <CheckIcon className="h-4 w-4 text-mint" />
+                {f}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Right — phone mockup */}
-        <motion.div
-          initial={{ opacity: 0, x: 60 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
-          className="flex justify-center lg:justify-end"
-        >
-          <div className="relative animate-float">
-            <div className="absolute inset-[-40px] rounded-[80px] bg-indigo/20 blur-[60px] animate-pulse-glow" />
-            <PhoneFrame src={screenshotPath('screen1.jpg')} className="relative z-10 w-64 sm:w-72" />
+        {/* Three real screens: the verdict in front, progress and power behind. */}
+        <div className="relative mx-auto aspect-[100/104] w-full max-w-[540px]">
+          <div className="fan-left absolute left-0 top-[9%] z-10 w-[38%] origin-bottom brightness-[0.82]">
+            <Phone lang={lang} screen="03_collapse_trend" alt={t.phoneAlts[1]} sizes="(min-width: 1024px) 205px, 38vw" eager />
           </div>
-        </motion.div>
-      </div>
+          <div className="fan-right absolute right-0 top-[12%] z-10 w-[38%] origin-bottom brightness-[0.82]">
+            <Phone lang={lang} screen="01_posture_power" alt={t.phoneAlts[2]} sizes="(min-width: 1024px) 205px, 38vw" eager />
+          </div>
+          <div className="absolute left-[27%] top-0 z-20 w-[46%]">
+            <Phone lang={lang} screen="02_post_workout" alt={t.phoneAlts[0]} sizes="(min-width: 1024px) 250px, 46vw" priority />
+          </div>
+        </div>
+      </Container>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/30 text-xs"
-      >
-        <span>{t.heroScroll}</span>
-        <div className="w-px h-8 bg-gradient-to-b from-white/30 to-transparent" />
-      </motion.div>
+      {/* Readout of the sample session the screenshots show. */}
+      <Container className="relative pb-16 lg:pb-24">
+        <p className="mb-3 font-mono text-eyebrow uppercase text-ink-3">{t.readoutLabel}</p>
+        <dl className="grid grid-cols-2 border-y border-line sm:grid-cols-4 sm:divide-x sm:divide-line">
+          {t.readout.map(([label, value], i) => (
+            <div
+              key={label}
+              className={`flex flex-col-reverse gap-1 py-5 sm:px-6 sm:first:pl-0 ${
+                i % 2 === 1 ? 'border-l border-line pl-4 sm:border-l-0' : ''
+              } ${i > 1 ? 'border-t border-line sm:border-t-0' : ''}`}
+            >
+              <dt className="font-mono text-eyebrow uppercase text-ink-3">{label}</dt>
+              <dd className="num text-[1.75rem] font-bold tracking-tight">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
     </section>
   )
 }
-

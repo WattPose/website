@@ -3,46 +3,89 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
+    /* Anchored sections clear the sticky header. */
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
   }
 
   body {
-    @apply bg-bg text-white font-sans;
+    @apply bg-bg text-ink font-sans;
     overflow-x: hidden;
   }
 
-  /* Custom scrollbar */
-  ::-webkit-scrollbar       { width: 6px; }
-  ::-webkit-scrollbar-track { background: #0B0F19; }
-  ::-webkit-scrollbar-thumb { background: #6366F1; border-radius: 3px; }
-}
-
-@layer utilities {
-  /* Gradient text utility */
-  .text-gradient {
-    background: linear-gradient(135deg, #FF4081 0%, #6366F1 45%, #00C6FF 80%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 
-  /* Glassmorphism card */
-  .glass {
-    background: rgba(17, 24, 39, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+  p {
+    text-wrap: pretty;
   }
 
-  /* Glow effects */
-  .glow-indigo { box-shadow: 0 0 40px rgba(99, 102, 241, 0.3); }
-  .glow-pink   { box-shadow: 0 0 40px rgba(255, 64, 129, 0.3); }
-  .glow-teal   { box-shadow: 0 0 40px rgba(16, 185, 129, 0.3); }
+  :focus-visible {
+    outline: 2px solid theme('colors.indigo.soft');
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: rgba(99, 102, 241, 0.45);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-/* Hide scrollbar for screenshot carousel while keeping scrollability */
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+@layer components {
+  /* Section label: mono caps, the voice of an instrument readout. */
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase font-medium text-indigo-soft;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Hairline chart grid, faded out towards the edges. */
+  .chart-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 65% at 65% 40%, #000 25%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 65% 40%, #000 25%, transparent 75%);
+  }
+}
+
+/* Hero entrance: the three phones start stacked and fan out. They are
+   visible the whole time, so nothing waits on the animation to be read. */
+@keyframes fan-left {
+  from { transform: translateX(40%) rotate(0deg) scale(0.94); }
+  to   { transform: translateX(0) rotate(-7deg) scale(1); }
+}
+@keyframes fan-right {
+  from { transform: translateX(-40%) rotate(0deg) scale(0.94); }
+  to   { transform: translateX(0) rotate(7deg) scale(1); }
+}
+
+.fan-left  { transform: rotate(-7deg); animation: fan-left 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.fan-right { transform: rotate(7deg);  animation: fan-right 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+
+/* Native <details> for the FAQ, with a plus that turns into a cross. */
+.faq summary { list-style: none; cursor: pointer; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .plus { transition: transform 0.2s ease; }
+.faq details[open] summary .plus { transform: rotate(45deg); }

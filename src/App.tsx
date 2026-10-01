@@ -1,26 +1,18 @@
-import { LangProvider } from './LangContext'
-import Navbar      from './components/Navbar'
-import Hero        from './components/Hero'
-import Stats       from './components/Stats'
-import Features    from './components/Features'
-import HowItWorks  from './components/HowItWorks'
-import Screenshots from './components/Screenshots'
-import CTA         from './components/CTA'
-import Footer      from './components/Footer'
+import type { Page } from './config'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import HomePage from './pages/HomePage'
+import PrivacyPage from './pages/PrivacyPage'
 
-export default function App() {
+/** One component tree for every page; the prerender and the browser agree on `page`. */
+export default function App({ page }: { page: Page }) {
   return (
-    <LangProvider>
-      <Navbar />
-      <main>
-        <Hero />
-        <Stats />
-        <Features />
-        <HowItWorks />
-        <Screenshots />
-        <CTA />
+    <>
+      <Header page={page} />
+      <main id="main">
+        {page.kind === 'home' ? <HomePage lang={page.lang} /> : <PrivacyPage lang={page.lang} />}
       </main>
-      <Footer />
-    </LangProvider>
+      <Footer lang={page.lang} />
+    </>
   )
 }
